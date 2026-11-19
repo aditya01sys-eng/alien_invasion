@@ -44,8 +44,6 @@ class AlienInvasion:
                     self.ship.moving_right = True
                 elif event.key == pygame.K_LEFT:
                     self.ship.moving_left = True
-                elif event.key == pygame.K_UP:
-                    self.ship.moving_up= True
                 
 
             elif event.type == pygame.KEYUP:

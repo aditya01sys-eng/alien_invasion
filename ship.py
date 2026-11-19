@@ -5,6 +5,7 @@ class Ship:
     def __init__(self, ai_game):
         '''Initialise the ship and set its starting position'''
         self.screen = ai_game.screen
+        self.settings= ai_game.settings
         self.screen_rect = ai_game.screen.get_rect()
 
         #Load the ship image and get its rect.
@@ -13,18 +14,24 @@ class Ship:
 
         #Start each new ship at the bottom center of the screen
         self.rect.midbottom = self.screen_rect.midbottom
+
+        #store a float value for ships exact horizontal position
+        self.x = float(self.rect.x)
+
+
         self.moving_right = False
         self.moving_left = False
-        self.moving_up = False
+        
 
     def update(self):
         '''Updating the postion of the ship'''
         if self.moving_right:
-            self.rect.x += 1
+            self.x += self.settings.ship_speed
         if self.moving_left:
-            self.rect.x -= 1
-        if self.moving_up:
-            self.rect.y-=1
+            self.x -= self.settings.ship_speed
+        #update the ships rect position
+
+        self.rect.x = self.x
 
 
 
