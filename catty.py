@@ -11,9 +11,10 @@ class cat:
         #Load the catty image and get its rect
 
         self.image = pygame.image.load('images/catty.bmp')
+        self.image = pygame.transform.scale(self.image, (100,100))
         self.rect = self.image.get_rect()
 
-        self.rect.midbottom=  self.screen_rect.midbottom
+        self.rect.bottomleft=  self.screen_rect.bottomleft
 
 
     def blitme(self):
